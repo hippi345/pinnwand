@@ -97,6 +97,12 @@ def test_guess_language() -> None:
     )
 
 
+def test_lexer_alias_rst() -> None:
+    languages = utility.list_languages()
+    assert "rst" in languages
+    assert languages["rst"] == languages["restructuredtext"]
+
+
 @pytest.mark.parametrize(
     "path,result",
     [

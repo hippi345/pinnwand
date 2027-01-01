@@ -447,6 +447,28 @@ class APIv1TestCase(tornado.testing.AsyncHTTPTestCase):
 
         assert response.code == 400
 
+    @unittest.mock.patch(
+        "pinnwand.defensive.should_be_ratelimited", return_value=False
+    )
+    def test_api_new_rst_lexer_alias(self, _ratelimit) -> None:
+        response = self.fetch(
+            "/api/v1/paste",
+            method="POST",
+            body=json.dumps(
+                {
+                    "expiry": "1day",
+                    "files": [
+                        {
+                            "name": "doc.rst",
+                            "content": "Title\n=====\n",
+                            "lexer": "rst",
+                        }
+                    ],
+                }
+            ),
+        )
+        assert response.code == 200
+
     def test_api_new_no_content(self) -> None:
         response = self.fetch(
             "/api/v1/paste",

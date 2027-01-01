@@ -6,6 +6,7 @@ a little more complex.
 
 v1.7.0 (unreleased)
 *******************
+* Accept ``rst`` as an alias for the reStructuredText lexer (#115).
 * Added test cases for `defensive`.
 * Also catch numbers-in-domains.
 * Also catch uppercase-in-domains.
